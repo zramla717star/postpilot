@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1.0: sections grouped into cards (Connection / Credentials /
+     Step 2 / Exact alarms / Audit); button hierarchy: Connect + Save =
+     primary navy CTA, exact alarms = secondary, Disconnect = danger.
+     All IDs and all copy unchanged. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            style="@style/Eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your account" />
+
+        <TextView
+            style="@style/ScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Settings" />
+
+        <TextView
+            style="@style/SubText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Your TikTok connection and posting rules, in one place." />
+
+        <!-- Connection card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TikTok connection" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_avatar"
+                    android:gravity="center"
+                    android:text="A"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/white" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/conn_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Not connected yet"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/warn" />
+
+            <TextView
+                android:id="@+id/conn_detail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="12sp"
+                android:textColor="@color/muted_ink" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/disconnect_btn"
+                style="@style/PostPilotButton.Danger"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Disconnect TikTok" />
+        </LinearLayout>
+
+        <!-- Credentials card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="App credentials (from your TikTok developer portal)" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="These are stored encrypted on this phone only. Never share them in chat. No TikTok password is ever asked for — login happens on TikTok's own page."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="TikTok Client Key" />
+
+            <EditText
+                android:id="@+id/client_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:hint="Client Key"
+                android:inputType="text" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="TikTok Client Secret" />
+
+            <EditText
+                android:id="@+id/client_secret"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:hint="Client Secret"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/save_creds"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Save credentials" />
+
+            <TextView
+                android:id="@+id/saved_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/success"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/connect_btn"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Connect TikTok" />
+
+            <TextView
+                android:id="@+id/connect_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Enter your Client Key and Secret above first, then Connect TikTok."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <!-- Step 2 card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Step 2 — paste the code from TikTok" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="After TikTok login, copy the whole link from the address bar of the page that opens and paste it in the first box — the code and state will be filled in for you. You can also paste the code and state separately. The code works once and expires in 10 minutes — paste it right away."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+            <EditText
+                android:id="@+id/paste_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Authorization code (from the address bar)"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/paste_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="State (from the address bar)"
+                android:inputType="text" />
+
+            <Button
+                android:id="@+id/paste_connect_btn"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Connect with pasted code" />
+        </LinearLayout>
+
+        <!-- Exact alarms card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/exact_alarm_btn"
+                style="@style/PostPilotButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Allow exact alarms (for on-time posts)" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="On Android 12+, posts go out exactly on time only if exact alarms are allowed. If they are off, posts may be late."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <!-- Audit card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TikTok audit (public posts)" />
+
+            <CheckBox
+                android:id="@+id/audit_passed_check"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="TikTok audit passed — allow public posts" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Keep this OFF until TikTok approves the Content Posting API audit. While OFF, every post goes out as private (Only me) and the TikTok account must be private — that is what unaudited apps are allowed to do."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+
+        <!-- AI Video Studio providers card (Phase 2) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI Video Studio providers" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Optional. The Studio works without these: write scripts manually, use the free on-device voice, and assemble videos on this phone. Connect a provider only if you have your own API key. Keys are stored encrypted on this phone only."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="AI script provider" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OpenAI-compatible chat API. Without it, scripts are written manually."
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+            <EditText
+                android:id="@+id/script_url"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Provider base URL (e.g. https://api.openai.com/v1)"
+                android:inputType="textUri"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/script_key"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="API key"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/script_model"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Model name (optional)"
+                android:inputType="text"
+                android:singleLine="true" />
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="AI voice provider" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OpenAI-compatible speech API. Without it, the free on-device voice is used."
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+            <EditText
+                android:id="@+id/voice_url"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Provider base URL (e.g. https://api.openai.com/v1)"
+                android:inputType="textUri"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/voice_key"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="API key"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/voice_model"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Model name (optional)"
+                android:inputType="text"
+                android:singleLine="true" />
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="AI image provider" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OpenAI-compatible images API. Without it, use your own photos."
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+            <EditText
+                android:id="@+id/image_url"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Provider base URL (e.g. https://api.openai.com/v1)"
+                android:inputType="textUri"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/image_key"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="API key"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/image_model"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Model name (optional)"
+                android:inputType="text"
+                android:singleLine="true" />
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="AI video provider" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scene video generation API. Without it, videos are assembled on this phone from images + voice."
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+            <EditText
+                android:id="@+id/video_url"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Provider base URL (e.g. https://api.openai.com/v1)"
+                android:inputType="textUri"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/video_key"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="API key"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+            <EditText
+                android:id="@+id/video_model"
+                style="@style/PostPilotInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Model name (optional)"
+                android:inputType="text"
+                android:singleLine="true" />
+            <Button
+                android:id="@+id/save_providers"
+                style="@style/PostPilotButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Save provider settings" />
+            <TextView
+                android:id="@+id/providers_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <!-- App update + background posting card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="App updates" />
+            <Button
+                android:id="@+id/check_updates_btn"
+                style="@style/PostPilotButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Check for updates" />
+            <TextView
+                android:id="@+id/update_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="On-time posting" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Some phones put apps to sleep to save battery, which can make posts go out late. Allow PostPilot to run in the background so posts leave exactly on time."
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+            <Button
+                android:id="@+id/battery_btn"
+                style="@style/PostPilotButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Allow background posting" />
+            <TextView
+                android:id="@+id/battery_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="13sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:text="PostPilot Scheduler\nVersion 1.3.5"
+            android:textSize="12sp"
+            android:textColor="@color/muted_ink" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+    </LinearLayout>
+</ScrollView>

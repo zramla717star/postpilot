@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PostPilot" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:colorPrimary">@color/navy</item>
+        <item name="android:colorPrimaryDark">@color/navy</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:statusBarColor">@color/ground</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:navigationBarColor">@color/nav_bg</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:buttonStyle">@style/PostPilotButton</item>
+        <item name="android:editTextStyle">@style/PostPilotInput</item>
+        <item name="android:checkboxStyle">@style/PostPilotCheckBox</item>
+        <item name="android:radioButtonStyle">@style/PostPilotRadioButton</item>
+        <item name="android:switchStyle">@style/PostPilotSwitch</item>
+        <!-- Dialogs (v1.3.5): without these, the date/time pickers
+             and alert dialogs inherit android:buttonStyle above
+             (the navy primary CTA) on some OEM builds, making
+             OK/Cancel look grey/disabled. Give every dialog the
+             dedicated dialog theme with borderless blue buttons. -->
+        <item name="android:alertDialogTheme">@style/Theme.PostPilot.Dialog</item>
+        <item name="android:datePickerDialogTheme">@style/Theme.PostPilot.Dialog</item>
+        <item name="android:timePickerDialogTheme">@style/Theme.PostPilot.Dialog</item>
+    </style>
+
+    <!-- Dialog theme (v1.3.5): light Material dialog, navy/blue
+         accents, and a button-bar style that can never look
+         disabled: borderless, bold blue text, 48dp touch target. -->
+    <style name="Theme.PostPilot.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorPrimary">@color/navy</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:buttonBarButtonStyle">@style/PostPilotDialogButton</item>
+    </style>
+
+    <style name="PostPilotDialogButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/blue</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+
+    <!-- ============ Button system (v1.1.0) ============
+         Primary: navy fill, white text, 16dp radius, 52dp height.
+         Secondary: white, 1.5dp navy border, navy text.
+         Ghost: transparent, blue text. Danger: white, danger border/text.
+         All: sentence case (no ALL-CAPS), 16sp bold, 16dp side padding,
+         clear pressed + disabled states via selector drawables. -->
+
+    <style name="PostPilotButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textColor">@color/btn_primary_text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="PostPilotButton.Secondary" parent="PostPilotButton">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/btn_secondary_text</item>
+    </style>
+
+    <style name="PostPilotButton.Ghost" parent="PostPilotButton">
+        <item name="android:background">@drawable/bg_button_ghost</item>
+        <item name="android:textColor">@color/btn_ghost_text</item>
+    </style>
+
+    <style name="PostPilotButton.Danger" parent="PostPilotButton">
+        <item name="android:background">@drawable/bg_button_danger</item>
+        <item name="android:textColor">@color/btn_danger_text</item>
+    </style>
+
+    <!-- Small buttons (Retry / Delete / Copy ID / Use this one):
+         same system, 48dp touch target, 13sp text, 16dp side padding. -->
+    <style name="PostPilotButton.SmallSecondary" parent="PostPilotButton.Secondary">
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+
+    <style name="PostPilotButton.SmallDanger" parent="PostPilotButton.Danger">
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+
+    <style name="PostPilotButton.SmallGhost" parent="PostPilotButton.Ghost">
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+
+    <!-- ============ Bottom nav (v1.1.0) ============
+         24dp vector icon above an 12sp label; active = navy + bold,
+         inactive = muted. "+ Add" is a filled navy pill (primary action). -->
+    <style name="BottomNavButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/nav_item_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/bg_nav_item</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:drawableTint">@color/nav_item_text</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="BottomNavActionButton" parent="BottomNavButton">
+        <item name="android:layout_weight">0</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:elevation">6dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:background">@drawable/bg_nav_add</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:drawableTint">@color/white</item>
+        <item name="android:drawablePadding">0dp</item>
+    </style>
+
+    <!-- ============ Type scale (v1.1.0) ============
+         24sp bold screen titles / 16sp body / 14sp secondary / 12sp captions. -->
+    <style name="ScreenTitle" parent="android:Widget.TextView">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="SectionTitle" parent="android:Widget.TextView">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="SectionLabel" parent="android:Widget.TextView">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/blue</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="BodyText" parent="android:Widget.TextView">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="SecondaryText" parent="android:Widget.TextView">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/muted_ink</item>
+    </style>
+
+    <style name="CaptionText" parent="android:Widget.TextView">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/muted_ink</item>
+    </style>
+
+    <!-- ============ Controls (v1.1.0) ============ -->
+    <style name="PostPilotInput" parent="android:Widget.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/muted_ink</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="PostPilotCheckBox" parent="android:Widget.Material.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/btn_switch</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">12dp</item>
+    </style>
+
+    <style name="PostPilotCheckBoxSmall" parent="android:Widget.Material.CompoundButton.CheckBox">
+        <item name="android:buttonTint">@color/blue</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Eyebrow" parent="android:Widget.TextView">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/blue</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.14</item>
+    </style>
+
+    <style name="SubText" parent="android:Widget.TextView">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/muted_ink</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <style name="FieldLabel" parent="android:Widget.TextView">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="PostPilotRadioButton" parent="android:Widget.Material.CompoundButton.RadioButton">
+        <item name="android:buttonTint">@color/blue</item>
+    </style>
+
+    <style name="PostPilotSwitch" parent="android:Widget.Material.CompoundButton.Switch">
+        <item name="android:thumbTint">@color/switch_thumb</item>
+        <item name="android:trackTint">@color/switch_track</item>
+    </style>
+
+    <!-- Segmented control item (Video / Pictures): the radio circle is
+         hidden (button=@null in the layout) and the checked state drives
+         the navy pill background + white text. -->
+    <style name="SegmentedItem" parent="android:Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_segmented_item</item>
+        <item name="android:textColor">@color/segmented_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0B2545</color>
+    <color name="navy800">#123058</color>
+    <color name="navy_dark">#081C33</color>
+    <color name="blue">#1B6CA8</color>
+    <color name="blue400">#4DA3D8</color>
+    <color name="sky200">#BFE0F2</color>
+    <color name="ground">#F6F8FB</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ink">#10233D</color>
+    <color name="muted_ink">#5B6B80</color>
+    <color name="line">#DCE4EE</color>
+    <color name="success">#1E7D4F</color>
+    <color name="success_dark">#17603C</color>
+    <color name="warn">#B7791F</color>
+    <color name="danger">#B3261E</color>
+    <color name="ic_launcher_background">#0B2545</color>
+
+    <!-- Button system (v1.1.0): pressed + disabled states -->
+    <color name="btn_disabled_bg">#D9E1EA</color>
+    <color name="btn_disabled_text">#8A9BB0</color>
+    <color name="btn_pressed_tint">#E8F2F9</color>
+    <color name="btn_danger_pressed">#FBECEA</color>
+    <color name="card_pressed">#EDF3F8</color>
+
+    <!-- Status pills (v1.1.0) -->
+    <color name="chip_prepared_bg">#E4F1F9</color>
+    <color name="chip_skipped_bg">#EEF1F5</color>
+    <color name="chip_posted_bg">#E3F3EA</color>
+    <color name="chip_failed_bg">#FCE8E6</color>
+
+    <!-- Switch (v1.1.0) -->
+    <color name="switch_track_on">#1B6CA8</color>
+    <color name="switch_track_off">#CBD6E2</color>
+    <!-- Prototype tokens (v1.2.0) -->
+    <color name="sky_soft">#E4F1F9</color>
+    <color name="line_soft">#E8EEF5</color>
+    <color name="chip_selected_bg">#DCEFFB</color>
+    <color name="success_bg">#E3F3EA</color>
+    <color name="danger_bg">#FCE8E6</color>
+    <color name="hero_sub">#C7D8EA</color>
+    <!-- Bottom navigation (v1.2.2) -->
+    <color name="nav_bg">#FCFDFE</color>
+    <color name="nav_active">#102B49</color>
+    <color name="nav_inactive">#7A8795</color>
+    <color name="nav_border">#E6EBF0</color>
+    <color name="nav_selected_bg">#EDF2F7</color>
+    <color name="nav_pressed_bg">#E3EBF3</color>
+    <color name="nav_add_pressed">#0B2138</color>
+    <color name="nav_add_ring">#D7E3EE</color>
+</resources>

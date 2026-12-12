@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1.0: grouped into cards (Media / Content / Privacy / Disclosure /
+     Schedule); Video-Pictures is a segmented control; privacy spinner sits
+     in a bordered shell with a chevron; button hierarchy: Save = primary
+     navy CTA, pickers = secondary. Audit behavior UNCHANGED — privacy
+     placeholder, toggles OFF by default, Music Usage Confirmation,
+     Content Disclosure rules all stay as v1.0.9. All IDs unchanged. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            style="@style/Eyebrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New post" />
+
+        <TextView
+            style="@style/ScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Add a post" />
+
+        <TextView
+            android:id="@+id/posting_as"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Posting as: (could not load — check connection)"
+            android:textSize="14sp"
+            android:textColor="@color/muted_ink" />
+
+
+        <!-- Media card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="16dp">
+
+            <RadioGroup
+                android:id="@+id/type_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_segmented"
+                android:padding="4dp">
+
+                <RadioButton
+                    android:id="@+id/type_video"
+                    style="@style/SegmentedItem"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="Video" />
+
+                <RadioButton
+                    android:id="@+id/type_pictures"
+                    style="@style/SegmentedItem"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Pictures" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/quota_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+
+            <ImageView
+                android:id="@+id/preview_image"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="12dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/preview_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+            <Button
+                android:id="@+id/pick_video"
+                style="@style/PostPilotButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="118dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_upload"
+                android:text="＋\nChoose a video from phone"
+                android:textColor="@color/navy"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/video_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="No video chosen yet"
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+
+            <EditText
+                android:id="@+id/photo_urls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Photo URLs (one per line)"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:text="https://zramla717star.github.io/postpilot/test-photo.jpg" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Photos must be public URLs on zramla717star.github.io/postpilot/ — TikTok only accepts the verified domain."
+                android:textSize="12sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <!-- Content card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Caption" />
+
+            <EditText
+                android:id="@+id/caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:hint="Caption (English)"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="2" />
+
+            <Button
+                android:id="@+id/caption_ideas_btn"
+                style="@style/PostPilotButton.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="✦ Caption ideas" />
+
+            <LinearLayout
+                android:id="@+id/ideas_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Hashtags" />
+
+            <EditText
+                android:id="@+id/hashtags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:hint="Hashtags" />
+
+            <LinearLayout
+                android:id="@+id/hashtag_chips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Privacy card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Privacy Status *" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input">
+
+                <Spinner
+                    android:id="@+id/privacy_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="40dp" />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginRight="12dp"
+                    android:src="@drawable/ic_chevron_down"
+                    android:tint="@color/muted_ink"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/privacy_warning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/danger"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Allow others to" />
+
+            <CheckBox
+                android:id="@+id/allow_comment"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:text="Allow Comment" />
+
+            <TextView
+                android:id="@+id/comment_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="62dp"
+                android:textSize="12sp"
+                android:textColor="@color/muted_ink" />
+
+            <CheckBox
+                android:id="@+id/allow_duet"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Allow Duet" />
+
+            <TextView
+                android:id="@+id/duet_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="62dp"
+                android:textSize="12sp"
+                android:textColor="@color/muted_ink" />
+
+            <CheckBox
+                android:id="@+id/allow_stitch"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Allow Stitch" />
+
+            <TextView
+                android:id="@+id/stitch_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="62dp"
+                android:textSize="12sp"
+                android:textColor="@color/muted_ink" />
+
+            <TextView
+                android:id="@+id/music_confirmation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_note"
+                android:padding="12dp"
+                android:text="♪ Music usage confirmation — By posting, you agree to TikTok's Music Usage Confirmation and that your sound selection is authorized for commercial use."
+                android:textSize="13sp"
+                android:textColor="@color/navy800" />
+        </LinearLayout>
+
+        <!-- Disclosure card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Content Disclosure" />
+
+            <Switch
+                android:id="@+id/disclosure_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:text="This content promotes me, a brand, a product or a service" />
+
+            <CheckBox
+                android:id="@+id/disclosure_your_brand"
+                style="@style/PostPilotCheckBoxSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Your brand"
+                android:visibility="gone" />
+
+            <CheckBox
+                android:id="@+id/disclosure_branded"
+                style="@style/PostPilotCheckBoxSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Branded content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/disclosure_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/branded_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                android:textColor="@color/muted_ink" />
+        </LinearLayout>
+
+        <!-- Schedule card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Schedule" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <Button
+                    android:id="@+id/pick_date"
+                    style="@style/PostPilotButton.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="Date" />
+
+                <Button
+                    android:id="@+id/pick_time"
+                    style="@style/PostPilotButton.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="Time" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/error_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/danger"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/save_note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/danger"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/save_btn"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="Save post" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+    </LinearLayout>
+</ScrollView>

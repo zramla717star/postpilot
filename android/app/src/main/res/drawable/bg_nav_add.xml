@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Centre Add FAB (v1.2.4): the white Lucide plus is BAKED INTO the
+     background as part of a single vector per state (navy circle +
+     centred plus). The v1.2.3 foreground layer-list (fg_nav_add)
+     compiled correctly but did not render on the user's device,
+     leaving an empty circle, so the plus now travels the exact same
+     rendering path as the other nav icons, which do render.
+     Geometry: 58dp viewport == the 58dp button, circle centre (29,29).
+     Plus is a 34dp icon box centred in the circle (offset 12dp);
+     Lucide plus endpoints 5..19 in a 24 viewport map to 19.1..38.9,
+     stroke 2.5 in icon units = 3.5dp rendered. Exactly centred
+     horizontally and vertically; nothing can cover or clip it. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="120"
+    android:exitFadeDuration="120">
+    <item android:state_pressed="true">
+        <vector
+            android:width="58dp"
+            android:height="58dp"
+            android:viewportWidth="58"
+            android:viewportHeight="58">
+            <path
+                android:fillColor="#0B2138"
+                android:pathData="M29,0a29,29 0 1,0 0.01,0z" />
+            <path
+                android:strokeColor="#FFFFFFFF"
+                android:strokeWidth="3.5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M29,19.1v19.8M19.1,29h19.8" />
+        </vector>
+    </item>
+    <item android:state_selected="true">
+        <vector
+            android:width="58dp"
+            android:height="58dp"
+            android:viewportWidth="58"
+            android:viewportHeight="58">
+            <path
+                android:fillColor="#D7E3EE"
+                android:pathData="M29,0a29,29 0 1,0 0.01,0z" />
+            <path
+                android:fillColor="#102B49"
+                android:pathData="M29,3a26,26 0 1,0 0.01,0z" />
+            <path
+                android:strokeColor="#FFFFFFFF"
+                android:strokeWidth="3.5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M29,19.1v19.8M19.1,29h19.8" />
+        </vector>
+    </item>
+    <item>
+        <vector
+            android:width="58dp"
+            android:height="58dp"
+            android:viewportWidth="58"
+            android:viewportHeight="58">
+            <path
+                android:fillColor="#102B49"
+                android:pathData="M29,0a29,29 0 1,0 0.01,0z" />
+            <path
+                android:strokeColor="#FFFFFFFF"
+                android:strokeWidth="3.5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M29,19.1v19.8M19.1,29h19.8" />
+        </vector>
+    </item>
+</selector>

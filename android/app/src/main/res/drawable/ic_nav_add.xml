@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="34dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Add: Lucide plus, white, 34dp, stroke 2.5, centred in its
+         viewport (12,12). NOTE: the shipped centre button does not
+         reference this file directly; bg_nav_add.xml bakes the same
+         plus geometry into its background vectors because the v1.2.3
+         foreground layer-list did not render on the user's device.
+         Keep the two in sync if the plus ever changes. -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,5v14M5,12h14" />
+</vector>

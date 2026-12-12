@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom nav item (v1.2.4): a compact soft inset pill marks the active tab
+     without any bar crossing the icon; pressed state is a slightly
+     deeper wash. Selector fades give a subtle state transition. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="120"
+    android:exitFadeDuration="120">
+    <item android:state_pressed="true">
+        <inset android:insetLeft="10dp" android:insetRight="10dp"
+            android:insetTop="9dp" android:insetBottom="9dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/nav_pressed_bg" />
+                <corners android:radius="14dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_selected="true">
+        <inset android:insetLeft="10dp" android:insetRight="10dp"
+            android:insetTop="9dp" android:insetBottom="9dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/nav_selected_bg" />
+                <corners android:radius="14dp" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

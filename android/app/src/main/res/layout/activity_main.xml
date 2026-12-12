@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.2.2: professional bottom navigation.
+     Five equal, responsive slots in this exact order:
+     Queue | History | Add (center) | Settings | About.
+     History and Add are completely separate actions: History is the
+     second labelled slot; Add is the raised circular button centred
+     over the empty middle slot. All existing IDs are unchanged. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/ground"
+    android:clipChildren="false">
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Clean off-white bar with a subtle top border. The system
+             navigation bar remains below this view (no edge-to-edge
+             overlap), so the bottom safe area is respected. -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:layout_gravity="bottom"
+            android:background="@color/nav_bg" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="68dp"
+            android:background="@color/nav_border" />
+
+        <!-- Five equal-weight slots. No absolute positioning: the row
+             redistributes evenly on narrow and wide screens alike. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:layout_gravity="bottom"
+            android:orientation="horizontal"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp">
+
+            <Button
+                android:id="@+id/nav_queue"
+                style="@style/BottomNavButton"
+                android:contentDescription="Queue"
+                android:drawableTop="@drawable/ic_nav_queue"
+                android:text="Queue" />
+
+            <Button
+                android:id="@+id/nav_history"
+                style="@style/BottomNavButton"
+                android:contentDescription="History"
+                android:drawableTop="@drawable/ic_nav_history"
+                android:text="History" />
+
+            <!-- Empty centre slot reserved solely for Add. It keeps the
+                 FAB from overlapping History, Settings, or any label. -->
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/nav_settings"
+                style="@style/BottomNavButton"
+                android:contentDescription="Settings"
+                android:drawableTop="@drawable/ic_nav_settings"
+                android:text="Settings" />
+
+            <Button
+                android:id="@+id/nav_about"
+                style="@style/BottomNavButton"
+                android:contentDescription="About"
+                android:drawableTop="@drawable/ic_nav_about"
+                android:text="About" />
+        </LinearLayout>
+
+        <!-- Centre Add: a true 58dp circle (equal width/height), centred
+             over the middle slot and sitting fully BELOW the bar's top
+             border line: the 68dp bar leaves (68-58)/2 = 5dp above and
+             below the circle, so a 5dp bottom margin centres it inside
+             the bar with a clean 5dp gap under the line. The white
+             plus is baked into the bg_nav_add background vectors,
+             exactly centred in the circle (the v1.2.3 foreground
+             layer-list did not render on device). -->
+        <Button
+            android:id="@+id/nav_add"
+            style="@style/BottomNavActionButton"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="5dp"
+            android:contentDescription="Add post"
+            android:text="" />
+    </FrameLayout>
+</LinearLayout>
